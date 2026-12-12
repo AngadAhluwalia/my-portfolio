@@ -1,40 +1,31 @@
-import { useState } from 'react'
+import Nav from './components/Nav'
+import SmoothScroll from './components/SmoothScroll'
+import ToneShift from './components/ToneShift'
+import About from './sections/About'
+import Contact from './sections/Contact'
+import Experience from './sections/Experience'
+import Hero from './sections/Hero'
+import Skills from './sections/Skills'
+import Toronto from './sections/Toronto'
+import Work from './sections/Work'
 
-import './App.css'
-import ParticlesBackground from './components/ParticlesBackground'
-import Navbar from './components/Navbar'
-import Home from './section/Home'
-import About from './section/About'
-import Skills from './section/Skills'
-import Projects from './section/Projects'
-import Experience from './section/Experience'
-import Contact from './section/Contact'
-import Footer from './section/Footer'
-import CustomCursor from './components/CustomCursor'
-import IntroAnimations from './components/IntroAnimations'
- 
 export default function App() {
-  const [introDone, setIntroDone] = useState(false)
   return (
     <>
-    {!introDone && <IntroAnimations onFinish={() => setIntroDone(true)} />}
-    {introDone && (
-   <div className='relative gradient text-white'>
-    <CustomCursor></CustomCursor>
-    {/* <ParticlesBackground/> */}
-    <Navbar />
-    <Home/>
-    <About/>
-    <Skills/>
-    <Projects/>
-    <Experience/>
-    <Contact/>
-    <Footer/>
-   </div>
-   )}
-   </>
+      <Nav />
+      <div id="smooth-wrapper">
+        <main id="smooth-content">
+          <SmoothScroll />
+          <Hero />
+          <Work />
+          <Experience />
+          <Skills />
+          <About />
+          <Toronto />
+          <Contact />
+          <ToneShift />
+        </main>
+      </div>
+    </>
   )
 }
-
-
-
