@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { prefersReduced } from '../lib/motion'
+import { prefersReduced, ScrollTrigger } from '../lib/motion'
 
 /**
  * Faint map contours behind the hero, wrapped around the character.
@@ -63,7 +63,8 @@ function start(canvas, middleOf) {
   gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0)
   const u = Object.fromEntries(['size', 'middle', 'pointer', 'unit', 'ratio', 'time', 'near'].map((n) => [n, gl.getUniformLocation(program, n)]))
 
-  const still = prefersReduced()
+  // Drawn once on phones: the drift is too slow to notice there, and scrolling gets the whole GPU.
+  const still = prefersReduced() || ScrollTrigger.isTouch === 1
   const hero = canvas.parentElement
   const now = { x: 0, y: 0, near: 0 }
   const want = { x: 0, y: 0, near: 0 }
@@ -107,6 +108,7 @@ function start(canvas, middleOf) {
     if (visible) wake()
   })
   seen.observe(canvas)
+  canvas.addEventListener('webglcontextlost', () => { canvas.hidden = true })
 
   const move = (event) => {
     if (event.pointerType !== 'mouse' || still) return

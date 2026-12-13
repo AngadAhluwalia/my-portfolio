@@ -12,6 +12,7 @@ import Work from './sections/Work'
 export default function App() {
   return (
     <>
+      <div className="backdrop" aria-hidden="true" />
       <Nav />
       <div id="smooth-wrapper">
         <main id="smooth-content">
